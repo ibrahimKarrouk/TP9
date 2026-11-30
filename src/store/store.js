@@ -1,0 +1,9 @@
+// step2_3
+import { legacy_createStore as createStore, applyMiddleware } from 'redux';
+import { thunk } from 'redux-thunk';
+import rootReducer from '../reducers';
+import loggerMiddleware from '../middleware/loggerMiddleware';
+
+const store = createStore(rootReducer, applyMiddleware(loggerMiddleware, thunk));
+
+export default store;
