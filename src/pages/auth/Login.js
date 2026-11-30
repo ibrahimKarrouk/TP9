@@ -1,24 +1,25 @@
 // step7_1 / step7_2
 import React, { useState } from 'react';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { Link, useNavigate } from 'react-router-dom';
 import { login } from '../../actions/authActions';
 
 const Login = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
+  const error = useSelector((state) => state.auth.error);
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    dispatch(login(username, password));
-    navigate('/');
+    if (dispatch(login(username, password))) navigate('/');
   };
 
   return (
     <form className="form auth-box" onSubmit={handleSubmit}>
       <h2>Login</h2>
+      {error && <p className="error">{error}</p>}
       <label>
         Username
         <input

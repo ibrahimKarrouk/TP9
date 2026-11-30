@@ -145,6 +145,11 @@ export const initialMatchs = [
     homeScore: 2,
     awayScore: 1,
     status: 'Finished',
+    duration: 90,
+    scorers: [
+      { playerId: 1, goals: 2 },
+      { playerId: 3, goals: 1 },
+    ],
   },
   {
     id: 2,
@@ -155,6 +160,11 @@ export const initialMatchs = [
     homeScore: 2,
     awayScore: 2,
     status: 'Finished',
+    duration: 90,
+    scorers: [
+      { playerId: 4, goals: 2 },
+      { playerId: 5, goals: 2 },
+    ],
   },
   {
     id: 3,

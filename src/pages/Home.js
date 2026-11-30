@@ -15,7 +15,7 @@ const Home = () => {
 
   // step2_b
   useEffect(() => {
-    dispatch(fetchLeagues);
+    dispatch(fetchLeagues());
   }, []);
 
   const upcoming = matchs.filter((m) => m.status === 'upcoming');

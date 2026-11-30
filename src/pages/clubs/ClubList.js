@@ -3,21 +3,22 @@ import React, { useState } from 'react';
 import { useSelector } from 'react-redux';
 import { Link } from 'react-router-dom';
 import ClubCard from '../../components/ClubCard';
+import { getPlayersOfClub } from '../../selectors';
 
 const ClubList = () => {
   const clubs = useSelector((state) => state.club.clubs);
   const leagues = useSelector((state) => state.league.leagues);
+  // step4_filter_b
+  const players = useSelector((state) => state.player.players);
+  const [minPlayers, setMinPlayers] = useState(0);
   const [leagueFilter, setLeagueFilter] = useState('');
   const [order, setOrder] = useState('asc');
 
-  // step4_filter_b
-  // const [minPlayers, setMinPlayers] = useState(0);
-  // const players = useSelector((state) => state.pla
-
-  let list = clubs;
+  let list = [...clubs];
   if (leagueFilter) {
-    list = list.filter((c) => c.leagueId === Number(leagueFilter));
+    list = list.filter((c) => Number(c.leagueId) === Number(leagueFilter));
   }
+  list = list.filter((c) => getPlayersOfClub(players, c.id).length >= minPlayers);
   list.sort((a, b) => (order === 'asc' ? a.name.localeCompare(b.name) : b.name.localeCompare(a.name)));
 
   return (
@@ -38,6 +39,13 @@ const ClubList = () => {
             </option>
           ))}
         </select>
+        <input
+          type="number"
+          min="0"
+          placeholder="Min players"
+          value={minPlayers}
+          onChange={(e) => setMinPlayers(Number(e.target.value) || 0)}
+        />
         <select
           value={order}
           onChange={(e) => setOrder(e.target.value)}

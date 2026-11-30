@@ -10,18 +10,21 @@ const Register = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const [form, setForm] = useState(emptyForm);
+  const [error, setError] = useState('');
 
   const handleChange = (e) => setForm({ ...form, [e.target.name]: e.target.value });
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    dispatch(register(form));
-    navigate('/login');
+    const result = dispatch(register(form));
+    if (result === true) navigate('/login');
+    else setError(result);
   };
 
   return (
     <form className="form auth-box" onSubmit={handleSubmit}>
       <h2>Register</h2>
+      {error && <p className="error">{error}</p>}
       <label>
         Last name
         <input

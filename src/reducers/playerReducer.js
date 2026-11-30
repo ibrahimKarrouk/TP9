@@ -7,7 +7,7 @@ const initialState = { players: initialPlayers };
 const playerReducer = (state = initialState, action) => {
   switch (action.type) {
     case ADD_PLAYER:
-      return { players: [...state.players, action.payload] };
+      return { players: [...state.players, { ...action.payload, id: state.players.length + 1 }] };
     case UPDATE_PLAYER:
       return {
         ...state,

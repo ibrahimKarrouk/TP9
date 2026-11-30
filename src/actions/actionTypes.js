@@ -14,5 +14,6 @@ export const ADD_MATCH = 'ADD_MATCH';
 export const UPDATE_MATCH = 'UPDATE_MATCH';
 
 export const LOGIN_SUCCESS = 'LOGIN_SUCCESS';
+export const LOGIN_FAILURE = 'LOGIN_FAILURE';
 export const LOGOUT = 'LOGOUT';
 export const REGISTER = 'REGISTER';
