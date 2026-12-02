@@ -2,112 +2,6 @@
 
 React + Redux + React Router application for managing soccer leagues, clubs, players, and matches.
 
-## 📸 Screenshots
-
-### Authentication
-
-**Login**
-![Login](./screenshots/01-login.png)
-
-**Login error**
-![Login error](./screenshots/02-login-error.png)
-
-**Register**
-![Register](./screenshots/03-register.png)
-
-**Register errors**
-![Register errors](./screenshots/04-register-errors.png)
-
-### Dashboard
-
-**Home (Dashboard)**
-![Home](./screenshots/05-home.png)
-
-**About**
-![About](./screenshots/06-about.png)
-
-### Leagues
-
-**Leagues list**
-![Leagues](./screenshots/07-leagues.png)
-
-**League detail**
-![League detail](./screenshots/08-league-detail.png)
-
-**Add league**
-![Add league](./screenshots/09-add-league.png)
-
-**Add league errors**
-![Add league errors](./screenshots/10-add-league-errors.png)
-
-**Edit league**
-![Edit league](./screenshots/11-edit-league.png)
-
-### Clubs
-
-**Clubs list**
-![Clubs](./screenshots/12-clubs.png)
-
-**Clubs filtered (min players)**
-![Clubs filtered](./screenshots/13-clubs-filtered.png)
-
-**Club detail**
-![Club detail](./screenshots/14-club-detail.png)
-
-**Add club**
-![Add club](./screenshots/15-add-club.png)
-
-**Edit club**
-![Edit club](./screenshots/16-edit-club.png)
-
-### Players
-
-**Players list**
-![Players](./screenshots/17-players.png)
-
-**Player detail**
-![Player detail](./screenshots/18-player-detail.png)
-
-**Add player**
-![Add player](./screenshots/19-add-player.png)
-
-**Edit player**
-![Edit player](./screenshots/20-edit-player.png)
-
-### Matchs
-
-**Matchs list**
-![Matchs](./screenshots/21-matchs.png)
-
-**Match detail — Finished**
-![Match detail finished](./screenshots/22-match-detail-finished.png)
-
-**Match detail — Draw**
-![Match detail draw](./screenshots/23-match-detail-draw.png)
-
-**Match detail — Upcoming**
-![Match detail upcoming](./screenshots/24-match-detail-upcoming.png)
-
-**Add match**
-![Add match](./screenshots/25-add-match.png)
-
-**Add match filled**
-![Add match filled](./screenshots/26-add-match-filled.png)
-
-**Edit match — Finished**
-![Edit match finished](./screenshots/27-edit-match-finished.png)
-
-**Edit match — Upcoming**
-![Edit match upcoming](./screenshots/28-edit-match-upcoming.png)
-
-### Others
-
-**Not found**
-![Not found](./screenshots/29-not-found.png)
-
-**After logout**
-![After logout](./screenshots/30-after-logout.png)
-
 ## 🚀 Getting Started
 
 In the project directory, you can run:
@@ -130,6 +24,144 @@ Builds the app for production to the `build` folder.
 - Redux + Redux Thunk
 - React Router DOM
 - Create React App
+
+## 📸 Screenshots
+
+### Authentification
+
+<p align="center">
+  <img src="screenshots/01-login.png" alt="Page de connexion" width="800">
+</p>
+
+<p align="center">
+  <img src="screenshots/02-login-error.png" alt="Erreur de connexion" width="800">
+</p>
+
+<p align="center">
+  <img src="screenshots/03-register.png" alt="Page d'inscription" width="800">
+</p>
+
+<p align="center">
+  <img src="screenshots/04-register-errors.png" alt="Erreurs d'inscription" width="800">
+</p>
+
+### Tableau de bord
+
+<p align="center">
+  <img src="screenshots/05-home.png" alt="Tableau de bord" width="800">
+</p>
+
+### À propos
+
+<p align="center">
+  <img src="screenshots/06-about.png" alt="Page à propos" width="800">
+</p>
+
+### Championnats
+
+<p align="center">
+  <img src="screenshots/07-leagues.png" alt="Liste des championnats" width="800">
+</p>
+
+<p align="center">
+  <img src="screenshots/08-league-detail.png" alt="Détail d'un championnat" width="800">
+</p>
+
+<p align="center">
+  <img src="screenshots/09-add-league.png" alt="Ajouter un championnat" width="800">
+</p>
+
+<p align="center">
+  <img src="screenshots/10-add-league-errors.png" alt="Erreurs ajout championnat" width="800">
+</p>
+
+<p align="center">
+  <img src="screenshots/11-edit-league.png" alt="Modifier un championnat" width="800">
+</p>
+
+### Clubs
+
+<p align="center">
+  <img src="screenshots/12-clubs.png" alt="Liste des clubs" width="800">
+</p>
+
+<p align="center">
+  <img src="screenshots/13-clubs-filtered.png" alt="Clubs filtrés" width="800">
+</p>
+
+<p align="center">
+  <img src="screenshots/14-club-detail.png" alt="Détail d'un club" width="800">
+</p>
+
+<p align="center">
+  <img src="screenshots/15-add-club.png" alt="Ajouter un club" width="800">
+</p>
+
+<p align="center">
+  <img src="screenshots/16-edit-club.png" alt="Modifier un club" width="800">
+</p>
+
+### Joueurs
+
+<p align="center">
+  <img src="screenshots/17-players.png" alt="Liste des joueurs" width="800">
+</p>
+
+<p align="center">
+  <img src="screenshots/18-player-detail.png" alt="Détail d'un joueur" width="800">
+</p>
+
+<p align="center">
+  <img src="screenshots/19-add-player.png" alt="Ajouter un joueur" width="800">
+</p>
+
+<p align="center">
+  <img src="screenshots/20-edit-player.png" alt="Modifier un joueur" width="800">
+</p>
+
+### Matchs
+
+<p align="center">
+  <img src="screenshots/21-matchs.png" alt="Liste des matchs" width="800">
+</p>
+
+<p align="center">
+  <img src="screenshots/22-match-detail-finished.png" alt="Détail match terminé" width="800">
+</p>
+
+<p align="center">
+  <img src="screenshots/23-match-detail-draw.png" alt="Détail match nul" width="800">
+</p>
+
+<p align="center">
+  <img src="screenshots/24-match-detail-upcoming.png" alt="Détail match à venir" width="800">
+</p>
+
+<p align="center">
+  <img src="screenshots/25-add-match.png" alt="Ajouter un match" width="800">
+</p>
+
+<p align="center">
+  <img src="screenshots/26-add-match-filled.png" alt="Match rempli" width="800">
+</p>
+
+<p align="center">
+  <img src="screenshots/27-edit-match-finished.png" alt="Modifier match terminé" width="800">
+</p>
+
+<p align="center">
+  <img src="screenshots/28-edit-match-upcoming.png" alt="Modifier match à venir" width="800">
+</p>
+
+### Autres
+
+<p align="center">
+  <img src="screenshots/29-not-found.png" alt="Page introuvable" width="800">
+</p>
+
+<p align="center">
+  <img src="screenshots/30-after-logout.png" alt="Après déconnexion" width="800">
+</p>
 
 ---
 
