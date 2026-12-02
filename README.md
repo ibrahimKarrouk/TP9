@@ -1,70 +1,168 @@
-# Getting Started with Create React App
+# TP9 — FIFA Soccer Management App
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+React + Redux + React Router application for managing soccer leagues, clubs, players, and matches.
 
-## Available Scripts
+## 🚀 Getting Started
 
 In the project directory, you can run:
 
 ### `npm start`
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
-
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+Runs the app in development mode. Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
 
 ### `npm test`
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+Launches the test runner in interactive watch mode.
 
 ### `npm run build`
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+Builds the app for production to the `build` folder.
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## 🛠 Tech Stack
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+- React 19
+- Redux + Redux Thunk
+- React Router DOM
+- Create React App
 
-### `npm run eject`
+## 📸 Screenshots
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+### Authentification
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+<p align="center">
+  <img src="https://raw.githubusercontent.com/ibrahimKarrouk/TP9/main/screenshot/01-login.png" alt="Page de connexion" width="800">
+</p>
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+<p align="center">
+  <img src="https://raw.githubusercontent.com/ibrahimKarrouk/TP9/main/screenshot/02-login-error.png" alt="Erreur de connexion" width="800">
+</p>
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+<p align="center">
+  <img src="https://raw.githubusercontent.com/ibrahimKarrouk/TP9/main/screenshot/03-register.png" alt="Page d'inscription" width="800">
+</p>
 
-## Learn More
+<p align="center">
+  <img src="https://raw.githubusercontent.com/ibrahimKarrouk/TP9/main/screenshot/04-register-errors.png" alt="Erreurs d'inscription" width="800">
+</p>
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+### Tableau de bord
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+<p align="center">
+  <img src="https://raw.githubusercontent.com/ibrahimKarrouk/TP9/main/screenshot/05-home.png" alt="Tableau de bord" width="800">
+</p>
 
-### Code Splitting
+### À propos
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+<p align="center">
+  <img src="https://raw.githubusercontent.com/ibrahimKarrouk/TP9/main/screenshot/06-about.png" alt="Page à propos" width="800">
+</p>
 
-### Analyzing the Bundle Size
+### Championnats
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+<p align="center">
+  <img src="https://raw.githubusercontent.com/ibrahimKarrouk/TP9/main/screenshot/07-leagues.png" alt="Liste des championnats" width="800">
+</p>
 
-### Making a Progressive Web App
+<p align="center">
+  <img src="https://raw.githubusercontent.com/ibrahimKarrouk/TP9/main/screenshot/08-league-detail.png" alt="Détail d'un championnat" width="800">
+</p>
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+<p align="center">
+  <img src="https://raw.githubusercontent.com/ibrahimKarrouk/TP9/main/screenshot/09-add-league.png" alt="Ajouter un championnat" width="800">
+</p>
 
-### Advanced Configuration
+<p align="center">
+  <img src="https://raw.githubusercontent.com/ibrahimKarrouk/TP9/main/screenshot/10-add-league-errors.png" alt="Erreurs ajout championnat" width="800">
+</p>
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+<p align="center">
+  <img src="https://raw.githubusercontent.com/ibrahimKarrouk/TP9/main/screenshot/11-edit-league.png" alt="Modifier un championnat" width="800">
+</p>
 
-### Deployment
+### Clubs
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+<p align="center">
+  <img src="https://raw.githubusercontent.com/ibrahimKarrouk/TP9/main/screenshot/12-clubs.png" alt="Liste des clubs" width="800">
+</p>
 
-### `npm run build` fails to minify
+<p align="center">
+  <img src="https://raw.githubusercontent.com/ibrahimKarrouk/TP9/main/screenshot/13-clubs-filtered.png" alt="Clubs filtrés" width="800">
+</p>
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+<p align="center">
+  <img src="https://raw.githubusercontent.com/ibrahimKarrouk/TP9/main/screenshot/14-club-detail.png" alt="Détail d'un club" width="800">
+</p>
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/ibrahimKarrouk/TP9/main/screenshot/15-add-club.png" alt="Ajouter un club" width="800">
+</p>
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/ibrahimKarrouk/TP9/main/screenshot/16-edit-club.png" alt="Modifier un club" width="800">
+</p>
+
+### Joueurs
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/ibrahimKarrouk/TP9/main/screenshot/17-players.png" alt="Liste des joueurs" width="800">
+</p>
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/ibrahimKarrouk/TP9/main/screenshot/18-player-detail.png" alt="Détail d'un joueur" width="800">
+</p>
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/ibrahimKarrouk/TP9/main/screenshot/19-add-player.png" alt="Ajouter un joueur" width="800">
+</p>
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/ibrahimKarrouk/TP9/main/screenshot/20-edit-player.png" alt="Modifier un joueur" width="800">
+</p>
+
+### Matchs
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/ibrahimKarrouk/TP9/main/screenshot/21-matchs.png" alt="Liste des matchs" width="800">
+</p>
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/ibrahimKarrouk/TP9/main/screenshot/22-match-detail-finished.png" alt="Détail match terminé" width="800">
+</p>
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/ibrahimKarrouk/TP9/main/screenshot/23-match-detail-draw.png" alt="Détail match nul" width="800">
+</p>
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/ibrahimKarrouk/TP9/main/screenshot/24-match-detail-upcoming.png" alt="Détail match à venir" width="800">
+</p>
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/ibrahimKarrouk/TP9/main/screenshot/25-add-match.png" alt="Ajouter un match" width="800">
+</p>
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/ibrahimKarrouk/TP9/main/screenshot/26-add-match-filled.png" alt="Match rempli" width="800">
+</p>
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/ibrahimKarrouk/TP9/main/screenshot/27-edit-match-finished.png" alt="Modifier match terminé" width="800">
+</p>
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/ibrahimKarrouk/TP9/main/screenshot/28-edit-match-upcoming.png" alt="Modifier match à venir" width="800">
+</p>
+
+### Autres
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/ibrahimKarrouk/TP9/main/screenshot/29-not-found.png" alt="Page introuvable" width="800">
+</p>
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/ibrahimKarrouk/TP9/main/screenshot/30-after-logout.png" alt="Après déconnexion" width="800">
+</p>
+
+---
+
+*TP9 — FIFA Soccer Management App*
