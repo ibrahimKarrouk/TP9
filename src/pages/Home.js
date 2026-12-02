@@ -2,7 +2,7 @@
 import React, { useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { fetchLeagues } from '../actions/leagueActions';
-// import MatchCard from '../components/Mat
+import MatchCard from '../components/MatchCard';
 
 const Home = () => {
   const dispatch = useDispatch();
@@ -18,11 +18,11 @@ const Home = () => {
     dispatch(fetchLeagues());
   }, []);
 
-  const upcoming = matchs.filter((m) => m.status === 'upcoming');
+  const upcoming = matchs.filter((m) => m.status === 'Upcoming');
 
-  // step1_8_b
-  // const nextFive = upcoming
-  //   .sort((a, b) => a.date.loc
+  const nextFive = upcoming
+    .sort((a, b) => (a.date || '').localeCompare(b.date || ''))
+    .slice(0, 5);
 
   return (
     <div>
@@ -42,7 +42,11 @@ const Home = () => {
         </div>
       </div>
       <h2>Next 5 matchs</h2>
-      {/* <div className="grid">{nextFive.map((m) => <Match */}
+      <div className="grid">
+        {nextFive.map((m) => (
+          <MatchCard key={m.id} match={m} />
+        ))}
+      </div>
     </div>
   );
 };
