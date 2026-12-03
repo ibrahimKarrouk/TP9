@@ -1,52 +1,55 @@
-// step1_8
-import React, { useEffect } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
-import { fetchLeagues } from '../actions/leagueActions';
-import MatchCard from '../components/MatchCard';
+import React, { useMemo } from 'react';
+import { Link } from 'react-router-dom';
+import { useSelector } from 'react-redux';
+import {
+  findById,
+  getStatusBadgeClass,
+  getUpcomingMatchs,
+  selectClubs,
+  selectLeagues,
+  selectMatchs,
+  selectPlayers,
+} from '../selectors';
 
 const Home = () => {
-  const dispatch = useDispatch();
-  const { leagues, clubs, players, matchs } = useSelector((state) => ({
-    leagues: state.league.leagues,
-    clubs: state.club.clubs,
-    players: state.player.players,
-    matchs: state.match.matchs,
-  }));
+  const leagues = useSelector(selectLeagues);
+  const clubs = useSelector(selectClubs);
+  const players = useSelector(selectPlayers);
+  const matchs = useSelector(selectMatchs);
 
-  // step2_b
-  useEffect(() => {
-    dispatch(fetchLeagues());
-  }, []);
+  const upcoming = useMemo(() => getUpcomingMatchs(matchs), [matchs]);
+  const nextFive = upcoming.slice(0, 5);
 
-  const upcoming = matchs.filter((m) => m.status === 'Upcoming');
-
-  const nextFive = upcoming
-    .sort((a, b) => (a.date || '').localeCompare(b.date || ''))
-    .slice(0, 5);
+  const clubName = (id) => {
+    const club = findById(clubs, id);
+    return club ? club.name : '?';
+  };
 
   return (
     <div>
-      <h1>Dashboard</h1>
-      <div className="stats">
-        <div className="stat">
-          <strong>{leagues.length}</strong>Leagues
-        </div>
-        <div className="stat">
-          <strong>{clubs.length}</strong>Clubs
-        </div>
-        <div className="stat">
-          <strong>{upcoming.length}</strong>Upcoming matchs
-        </div>
-        <div className="stat">
-          <strong>{players.length}</strong>Players
-        </div>
+      <div className="page-header">
+        <h1>Tableau de bord</h1>
       </div>
-      <h2>Next 5 matchs</h2>
-      <div className="grid">
-        {nextFive.map((m) => (
-          <MatchCard key={m.id} match={m} />
-        ))}
+
+      <div className="stats-grid">
+        <div className="stat-card"><div className="value">{leagues.length}</div><div className="label">Championnats</div></div>
+        <div className="stat-card"><div className="value">{clubs.length}</div><div className="label">Clubs</div></div>
+        <div className="stat-card"><div className="value">{upcoming.length}</div><div className="label">Matchs à venir</div></div>
+        <div className="stat-card"><div className="value">{players.length}</div><div className="label">Joueurs</div></div>
       </div>
+
+      <h2>5 prochains matchs</h2>
+      {nextFive.length === 0 ? (
+        <div className="empty-state">Aucun match à venir</div>
+      ) : (
+        nextFive.map((match) => (
+          <Link key={match.id} className="match-row" to={`/matchs/${match.id}`}>
+            <span><strong>{clubName(match.homeClubId)}</strong> vs <strong>{clubName(match.awayClubId)}</strong></span>
+            <span className="muted">{match.date} à {match.time}</span>
+            <span className={`badge ${getStatusBadgeClass(match.status)}`}>{match.status}</span>
+          </Link>
+        ))
+      )}
     </div>
   );
 };

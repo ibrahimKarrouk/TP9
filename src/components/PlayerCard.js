@@ -1,22 +1,18 @@
-// step5_4_c
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { getInitials } from '../selectors';
 
 const PlayerCard = ({ player }) => (
   <div className="card">
-    {player.photo ? (
-      <img src={player.photo} alt={player.name} width="60" />
-    ) : (
-      <div className="avatar">{player.name[0]}</div>
-    )}
+    <div className="avatar">
+      {player.photo ? <img src={player.photo} alt={player.name} /> : getInitials(player.name)}
+    </div>
     <h3>{player.name}</h3>
-    <p>Number: {player.number}</p>
-    <Link className="btn" to={`/players/${player.id}/edit`}>
-      Edit
-    </Link>
-    <Link className="btn secondary" to={`/players/${player.id}`}>
-      Details
-    </Link>
+    <p>Numéro : #{player.number}</p>
+    <div className="card-actions">
+      <Link className="btn btn-outline" to={`/players/${player.id}/edit`}>Modifier</Link>
+      <Link className="btn" to={`/players/${player.id}`}>Détail</Link>
+    </div>
   </div>
 );
 

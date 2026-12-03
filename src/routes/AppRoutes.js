@@ -1,11 +1,10 @@
-// step1_5
 import React from 'react';
-import { Routes, Route } from 'react-router-dom';
+import { Navigate, Route, Routes } from 'react-router-dom';
 import Home from '../pages/Home';
 import About from '../pages/About';
 import Login from '../pages/auth/Login';
-import Register from '../pages/auth/Register';
 import Logout from '../pages/auth/Logout';
+import Register from '../pages/auth/Register';
 import LeagueList from '../pages/leagues/LeagueList';
 import LeagueDetail from '../pages/leagues/LeagueDetail';
 import AddLeague from '../pages/leagues/AddLeague';
@@ -27,7 +26,6 @@ const AppRoutes = () => (
   <Routes>
     <Route path="/" element={<Home />} />
     <Route path="/about" element={<About />} />
-
     <Route path="/logout" element={<Logout />} />
     <Route path="/login" element={<Login />} />
     <Route path="/register" element={<Register />} />
@@ -51,6 +49,8 @@ const AppRoutes = () => (
     <Route path="/matchs/:id" element={<MatchDetail />} />
     <Route path="/addMatch" element={<AddMatch />} />
     <Route path="/matchs/:id/edit" element={<EditMatch />} />
+
+    <Route path="*" element={<Navigate to="/" replace />} />
   </Routes>
 );
 

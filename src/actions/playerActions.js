@@ -1,5 +1,5 @@
-// step5
-import { ADD_PLAYER, UPDATE_PLAYER } from './actionTypes';
+import { PLAYER_ADD, PLAYER_UPDATE } from './actionTypes';
 
-export const addPlayer = (player) => ({ type: ADD_PLAYER, payload: player });
-export const updatePlayer = (player) => ({ type: UPDATE_PLAYER, payload: player });
+export const addPlayer = (player) => ({ type: PLAYER_ADD, payload: player });
+
+export const updatePlayer = (player) => ({ type: PLAYER_UPDATE, payload: player });

@@ -1,23 +1,25 @@
-// step1_6
 import React from 'react';
-import { NavLink } from 'react-router-dom';
-import { FaFutbol } from 'react-icons/fa';
+import { Link, NavLink } from 'react-router-dom';
+import { FaFutbol, FaSignOutAlt } from 'react-icons/fa';
+
+const linkClass = ({ isActive }) => (isActive ? 'nav-link active' : 'nav-link');
 
 const Navbar = () => (
   <nav className="navbar">
-    <div>
-      <NavLink to="/">
-        <FaFutbol /> FIFA App
-      </NavLink>
-      <NavLink to="/about">About</NavLink>
-      <NavLink to="/leagues">Leagues</NavLink>
-      <NavLink to="/clubs">Clubs</NavLink>
-      <NavLink to="/matchs">Matchs</NavLink>
-      <NavLink to="/players">Players</NavLink>
+    <div className="nav-left">
+      <Link to="/" className="nav-brand">
+        <FaFutbol /> FIFA Manager
+      </Link>
+      <NavLink to="/about" className={linkClass}>À propos</NavLink>
+      <NavLink to="/leagues" className={linkClass}>Championnats</NavLink>
+      <NavLink to="/clubs" className={linkClass}>Clubs</NavLink>
+      <NavLink to="/matchs" className={linkClass}>Matchs</NavLink>
+      <NavLink to="/players" className={linkClass}>Joueurs</NavLink>
     </div>
-
-    <div>
-      <NavLink to="/logout">Logout</NavLink>
+    <div className="nav-right">
+      <Link to="/logout" className="btn-logout">
+        <FaSignOutAlt /> Déconnexion
+      </Link>
     </div>
   </nav>
 );

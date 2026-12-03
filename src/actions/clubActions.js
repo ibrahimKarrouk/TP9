@@ -1,5 +1,5 @@
-// step4
-import { ADD_CLUB, UPDATE_CLUB } from './actionTypes';
+import { CLUB_ADD, CLUB_UPDATE } from './actionTypes';
 
-export const addClub = (club) => ({ type: ADD_CLUB, payload: club });
-export const updateClub = (club) => ({ type: UPDATE_CLUB, payload: club });
+export const addClub = (club) => ({ type: CLUB_ADD, payload: club });
+
+export const updateClub = (club) => ({ type: CLUB_UPDATE, payload: club });

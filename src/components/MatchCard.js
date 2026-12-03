@@ -1,29 +1,29 @@
-// step6_4_c
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { useSelector } from 'react-redux';
-import { getClubById } from '../selectors';
+import { MATCH_STATUS } from '../data/initialData';
+import { findById, getStatusBadgeClass, selectClubs } from '../selectors';
 
 const MatchCard = ({ match }) => {
-  const clubs = useSelector((state) => state.club.clubs);
-  const home = getClubById(clubs, match.homeClubId);
-  const away = getClubById(clubs, match.awayClubId);
+  const clubs = useSelector(selectClubs);
+  const home = findById(clubs, match.homeClubId);
+  const away = findById(clubs, match.awayClubId);
+  const homeName = home ? home.name : '?';
+  const awayName = away ? away.name : '?';
 
   return (
     <div className="card">
-      <h3>{home?.name} vs {away?.name}</h3>
-      <p>Status: {match.status}</p>
-      {match.status === 'Finished' && (
-        <p>
-          Result: {match.homeScore} - {match.awayScore}
-        </p>
+      <span className={`badge ${getStatusBadgeClass(match.status)}`}>{match.status}</span>
+      <h3>{homeName} vs {awayName}</h3>
+      <p>À domicile : {homeName}</p>
+      <p>{match.date} à {match.time}</p>
+      {match.status === MATCH_STATUS.FINISHED && (
+        <p><strong>Résultat : {match.homeScore} - {match.awayScore}</strong></p>
       )}
-      <Link className="btn" to={`/matchs/${match.id}/edit`}>
-        Edit
-      </Link>
-      <Link className="btn secondary" to={`/matchs/${match.id}`}>
-        Details
-      </Link>
+      <div className="card-actions">
+        <Link className="btn btn-outline" to={`/matchs/${match.id}/edit`}>Modifier</Link>
+        <Link className="btn" to={`/matchs/${match.id}`}>Détail</Link>
+      </div>
     </div>
   );
 };

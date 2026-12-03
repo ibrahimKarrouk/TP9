@@ -1,21 +1,15 @@
-// step2_1_b
-import { ADD_CLUB, UPDATE_CLUB } from '../actions/actionTypes';
+import { CLUB_ADD, CLUB_UPDATE } from '../actions/actionTypes';
 import { initialClubs } from '../data/initialData';
+import { getNextId } from '../selectors';
 
 const initialState = { clubs: initialClubs };
 
 const clubReducer = (state = initialState, action) => {
   switch (action.type) {
-    case ADD_CLUB:
-      return {
-        ...state,
-        clubs: [...state.clubs, { ...action.payload, id: state.clubs.length + 1 }],
-      };
-    case UPDATE_CLUB: {
-      const index = state.clubs.findIndex((c) => c.id === action.payload.id);
-      state.clubs[index] = action.payload;
-      return state;
-    }
+    case CLUB_ADD:
+      return { ...state, clubs: [...state.clubs, { ...action.payload, id: getNextId(state.clubs) }] };
+    case CLUB_UPDATE:
+      return { ...state, clubs: state.clubs.map((c) => (c.id === action.payload.id ? action.payload : c)) };
     default:
       return state;
   }

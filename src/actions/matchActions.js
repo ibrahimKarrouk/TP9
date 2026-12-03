@@ -1,5 +1,5 @@
-// step6
-import { ADD_MATCH, UPDATE_MATCH } from './actionTypes';
+import { MATCH_ADD, MATCH_UPDATE } from './actionTypes';
 
-export const addMatch = (match) => ({ type: ADD_MATCH, payload: match });
-export const updateMatch = (match) => ({ type: UPDATE_MATCH, payload: match });
+export const addMatch = (match) => ({ type: MATCH_ADD, payload: match });
+
+export const updateMatch = (match) => ({ type: MATCH_UPDATE, payload: match });

@@ -1,25 +1,37 @@
-// step4_2
 import React from 'react';
-import { Link } from 'react-router-dom';
-// import { useDispatch, useSelector } from 'react-redux';
-// import { useNavigate, useParams } from 'react-router-dom';
-// import { updateClub } from '../../act
+import { Link, useNavigate, useParams } from 'react-router-dom';
+import { useDispatch, useSelector } from 'react-redux';
+import { updateClub } from '../../actions/clubActions';
+import ClubForm from '../../components/ClubForm';
+import { selectClubById } from '../../selectors';
 
 const EditClub = () => {
-  // const { id } = useParams();
-  // const clubs = useSelector((state) => state.club.clubs);
-  // const club = clubs.find((c) => c.i
+  const { id } = useParams();
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
+  const club = useSelector((state) => selectClubById(state, Number(id)));
 
-  // const handleSubmit = (values) => {
-  //   dispatch(upda
+  if (!club) {
+    return (
+      <div>
+        <div className="empty-state">Club introuvable</div>
+        <p><Link className="btn btn-light" to="/clubs">Retour</Link></p>
+      </div>
+    );
+  }
+
+  const handleSubmit = (values) => {
+    dispatch(updateClub({ ...club, ...values }));
+    navigate('/clubs');
+  };
 
   return (
     <div>
-      <h1>Edit club</h1>
-      <p>TODO</p>
-      <Link className="btn secondary" to="/clubs">
-        Back
-      </Link>
+      <div className="page-header">
+        <h1>Modifier le club</h1>
+        <Link className="btn btn-light" to="/clubs">Retour aux clubs</Link>
+      </div>
+      <ClubForm key={club.id} initialValues={club} onSubmit={handleSubmit} submitLabel="Enregistrer les modifications" />
     </div>
   );
 };

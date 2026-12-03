@@ -1,26 +1,34 @@
-// step2_1_e
-import { LOGIN_SUCCESS, LOGIN_FAILURE, LOGOUT, REGISTER } from '../actions/actionTypes';
-import { USERS_KEY } from '../actions/authActions';
-
-const savedUsers = JSON.parse(localStorage.getItem(USERS_KEY) || '[]');
+import {
+  REGISTER_SUCCESS,
+  REGISTER_FAILURE,
+  LOGIN_SUCCESS,
+  LOGIN_FAILURE,
+  LOGOUT,
+  AUTH_CLEAR_ERROR,
+} from '../actions/actionTypes';
+import { demoUser } from '../data/initialData';
 
 const initialState = {
   isAuthenticated: false,
   user: null,
-  users: savedUsers,
+  users: [demoUser],
   error: null,
 };
 
 const authReducer = (state = initialState, action) => {
   switch (action.type) {
+    case REGISTER_SUCCESS:
+      return { ...state, users: [...state.users, action.payload], error: null };
+    case REGISTER_FAILURE:
+    case LOGIN_FAILURE:
+      return { ...state, error: action.payload };
     case LOGIN_SUCCESS:
       return { ...state, isAuthenticated: true, user: action.payload, error: null };
-    case LOGIN_FAILURE:
-      return { ...state, isAuthenticated: false, user: null, error: action.payload };
     case LOGOUT:
+      // the users list is kept so that people can log in again
       return { ...state, isAuthenticated: false, user: null, error: null };
-    case REGISTER:
-      return { ...state, users: [...state.users, action.payload], error: null };
+    case AUTH_CLEAR_ERROR:
+      return { ...state, error: null };
     default:
       return state;
   }

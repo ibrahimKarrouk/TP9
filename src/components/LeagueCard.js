@@ -1,18 +1,19 @@
-// step3_4_c
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { LEAGUE_STATUS } from '../data/initialData';
 
 const LeagueCard = ({ league }) => (
   <div className="card">
+    <span className={`badge ${league.status === LEAGUE_STATUS.ACTIVE ? 'badge-green' : 'badge-red'}`}>
+      {league.status}
+    </span>
     <h3>{league.name}</h3>
-    <p>Country: {league.country}</p>
-    <p>Season: {league.season}</p>
-    <Link className="btn" to={`/leagues/${league.id}/edit`}>
-      Edit
-    </Link>
-    <Link className="btn secondary" to={`/leagues/${league.id}`}>
-      Details
-    </Link>
+    <p>Pays : {league.country}</p>
+    <p>Saison : {league.season}</p>
+    <div className="card-actions">
+      <Link className="btn btn-outline" to={`/leagues/${league.id}/edit`}>Modifier</Link>
+      <Link className="btn" to={`/leagues/${league.id}`}>Détails</Link>
+    </div>
   </div>
 );
 
